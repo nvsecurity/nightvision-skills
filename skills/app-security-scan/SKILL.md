@@ -59,6 +59,8 @@ Two different things. NightVision account auth is the user's own NightVision tok
 - `app_auth` with `type: "playwright_script"` for any username/password, OAuth, MFA, or expiring-session login. Do not turn an expiring cookie or bearer token into a header/cookie credential.
 - `app_auth` with `type: "headers"` or `"cookies"` only for stable, non-expiring credentials such as a service API key; set `credential_lifetime: "stable"`.
 
+Log in as a dedicated test user that has some data (a few of the app's main objects), not a real person's account and not an empty one: the crawler follows what the pages show and the API checks need real IDs, so an empty account leaves most of the app untested. Before scanning anything beyond a local or throwaway environment, follow "Set up for coverage" in the `scan-configuration` skill, which also covers protecting data the scan can change.
+
 ## Reporting
 
 A terminal `FAILED` scan can still contain valid findings: check the finding count and summarize what it found before calling a run unusable. When the user wants something to share (a PDF, a report for a manager, CISO, or another team), hand off to the `scan-report` skill with the same `scan_id` and `project_path`. Never claim the app is secure or scanned unless NightVision results support it. If DAST could not run, report the blocker and the manifest path.
