@@ -1,7 +1,7 @@
 ---
 name: scan-configuration
-description: Guide for agents to help users configure NightVision DAST scans. Use when creating targets, setting up authentication (Playwright, headers, cookies), setting up a scan account and data for coverage, recording HTTP traffic, managing projects, configuring scope exclusions, scanning production safely, or preparing private network scans.
-allowed-tools: Bash
+description: Set up NightVision DAST scans through the NightVision MCP tools. Use before creating or changing any NightVision project, target, app login (Playwright script, header, cookie), crawler path, traffic recording or scope exclusion, when choosing a scan account and data for coverage, scanning production safely, or preparing a private network scan.
+allowed-tools: Bash, mcp__nightvision__auth-status, mcp__nightvision__doctor, mcp__nightvision__preflight-app, mcp__nightvision__list-projects, mcp__nightvision__get-project-details, mcp__nightvision__list-targets, mcp__nightvision__find-target, mcp__nightvision__get-target-details, mcp__nightvision__create-target, mcp__nightvision__list-auth-credentials, mcp__nightvision__get-auth-credential, mcp__nightvision__save-playwright-script, mcp__nightvision__update-playwright-script, mcp__nightvision__login-help, mcp__nightvision__create-header-credential, mcp__nightvision__create-cookie-credential, mcp__nightvision__assign-credential-to-targets, mcp__nightvision__add-additional-paths, mcp__nightvision__list-additional-paths, mcp__nightvision__record-traffic, mcp__nightvision__list-traffic, mcp__nightvision__download-traffic, mcp__nightvision__get-scan-paths
 ---
 
 # NightVision Scan Configuration
@@ -12,8 +12,8 @@ Use this skill when helping users set up everything needed before running a Nigh
 
 When a user asks to configure a scan:
 
-1. **Check prerequisites** — verify the NightVision CLI is available (`nightvision --help`). Check if `NIGHTVISION_TOKEN` is set.
-2. **Determine what exists** — ask if they have a NightVision account, project, and token already. Use `nightvision project list` and `nightvision target list -p <project>` to see current state (output defaults to text; use `--format json` for structured parsing)
+1. **Check prerequisites** — call the MCP `auth-status` (or `doctor`) tool. If the NightVision MCP tools are not connected, say so and fall back to the CLI: verify it is available (`nightvision --help`) and logged in (`nightvision whoami`).
+2. **Determine what exists** — use the MCP `list-projects`, `list-targets` and `list-auth-credentials` tools (CLI: `nightvision project list`, `nightvision target list -p <project>`, with `--format json` for structured parsing)
 3. **Create the project** (if needed) — projects organize targets, scans, and auth resources
 4. **Create the target** — web app or API, with the correct URL and spec
 5. **Set up authentication** (if needed) — determine the method and guide the user through it. Log in as a dedicated scan account with realistic data, not an empty one (see [Set up for coverage](#set-up-for-coverage))
@@ -22,6 +22,26 @@ When a user asks to configure a scan:
 8. **Verify readiness** — confirm the target is reachable and the auth works (`--login-check`, below)
 
 For an app with users and data, read [Set up for coverage](#set-up-for-coverage) before the first scan: an authenticated scan of an empty account, or of a single-page app without its API, completes and reports SUCCEEDED while testing a fraction of the app.
+
+## Which tool to use
+
+Do NightVision work through the NightVision MCP tools when they are connected. They validate input, keep secrets out of the conversation and fence content that came from the scanned app. Use the CLI only for a step no MCP tool covers, and tell the user which step that was. Never call the NightVision REST API directly with `curl` or a script: it skips those protections and puts tokens in shell history and transcripts.
+
+| Task | MCP tool | CLI when no MCP tool covers it |
+|------|----------|-------------------------------|
+| Check login and setup | `auth-status`, `doctor`, `preflight-app` | `nightvision whoami` |
+| See projects and targets | `list-projects`, `get-project-details`, `list-targets`, `find-target`, `get-target-details` | |
+| Create a project | none | `nightvision project create` |
+| Create a target | `create-target` | |
+| Change a target's URL, spec or scope exclusions | none | `nightvision target update` |
+| App login by script | `save-playwright-script`, `update-playwright-script`, `login-help` | `nightvision auth playwright create` (records in the user's browser) |
+| App login by header or cookie | `create-header-credential`, `create-cookie-credential` | |
+| Attach a login to targets | `assign-credential-to-targets` | |
+| Check a login before scanning | none | `nightvision scan --login-check` |
+| Pages the crawler should visit | `add-additional-paths`, `list-additional-paths` | |
+| Traffic recordings | `record-traffic`, `list-traffic`, `download-traffic` | `nightvision traffic upload` |
+| Start and watch a scan | `run-app-security-scan` (an app you build), `start-scan`, `wait-for-scan`, `get-scan-status` | `nightvision scan` |
+| Check coverage after a scan | `get-scan-paths` | |
 
 **Related skills:** Use `ci-cd-integration` for pipeline setup, `source-intelligence` for spec extraction, `scan-triage` for interpreting results.
 
