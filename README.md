@@ -45,7 +45,15 @@ Or from inside Claude Code:
 /plugin install nightvision@nvsecurity
 ```
 
-> You may need to restart Claude Code for the plugin to load.
+Then add the NightVision MCP server, which comes with the NightVision CLI (0.28.0 or later). The skills do their work through its tools:
+
+```bash
+nightvision mcp install
+```
+
+`nightvision mcp install` registers `nightvision mcp` with the agents it finds (Claude Code, Codex, Cursor, Claude Desktop); `--client` picks one. If you installed the older `nightvision@nightvision` plugin, uninstall it first (`claude plugin uninstall nightvision@nightvision`), or every tool shows up twice.
+
+> You may need to restart Claude Code for the plugin and the MCP server to load.
 
 ### Codex, Cursor, and other Agent Skills tools
 
@@ -58,6 +66,8 @@ cp -R nightvision-skills/skills/* ~/.agents/skills/
 ```
 
 Use a project-level `.agents/skills/` instead to scope the skills to one repository.
+
+Then add the NightVision MCP server for the same agent: `nightvision mcp install --client codex` (or `--client cursor`).
 
 Tool-specific shortcuts:
 
@@ -134,7 +144,7 @@ In Claude Code, invoke skills directly with slash commands:
 
 ## Enterprise agent-instructions block
 
-For organization-wide agent instructions, use a block like this and pair it with a configured NightVision MCP server. Put it in the instructions file your agent actually reads: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor. Claude Code does not read `AGENTS.md`, so if you already keep one, add `@AGENTS.md` inside `CLAUDE.md` rather than maintaining the text twice. Do not put shared NightVision credentials in this block.
+For organization-wide agent instructions, use a block like this and pair it with the NightVision MCP server (`nightvision mcp install` adds it to the agent). Put it in the instructions file your agent actually reads: `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex and Cursor. Claude Code does not read `AGENTS.md`, so if you already keep one, add `@AGENTS.md` inside `CLAUDE.md` rather than maintaining the text twice. Do not put shared NightVision credentials in this block.
 
 This block is written for **unattended enforcement**: a population of developers (including non-technical ones) who build apps with an AI agent and will not think to run security testing themselves. It is phrased as a completion gate, not a suggestion, and it closes the loop so results reach a person even though nobody will ask for them. Pre-set `NIGHTVISION_DEFAULT_PROJECT` (and the CLI auth) in the managed MCP server config so the agent never has to ask the developer a NightVision question.
 

@@ -46,11 +46,18 @@ else
   echo "NightVision: when this session creates or materially changes a web app, API, route handler, auth logic or data access, follow the secure-build skill while writing it, and before you tell the developer it is done, offer to run the ship-check skill (a NightVision scan of the running app, with fixes verified by retest)."
 fi
 
-echo "NightVision tools: for any NightVision task (projects, targets, app logins, scope, starting or watching scans, triaging findings, reports), load the matching NightVision skill before the first NightVision call (scan-configuration for setup, app-security-scan to scan an app, scan-triage for results, scan-report for a shareable report, source-intelligence for specs, verify-fix for retests), and do the work through the NightVision MCP tools (named mcp__nightvision__* when the server is configured directly, mcp__plugin_nightvision_nightvision__* when it comes with the plugin) when they are connected. Use the nightvision CLI only for a step the MCP tools do not cover, and say which step. Never call the NightVision REST API directly with curl or a script."
+echo "NightVision tools: for any NightVision task (projects, targets, app logins, scope, starting or watching scans, triaging findings, reports), load the matching NightVision skill before the first NightVision call (scan-configuration for setup, app-security-scan to scan an app, scan-triage for results, scan-report for a shareable report, source-intelligence for specs, verify-fix for retests), and do the work through the NightVision MCP tools (named mcp__nightvision__* when the server is configured directly, mcp__plugin_nightvision_nightvision__* when it comes with a plugin) when they are connected; if they are not, tell the developer to run nightvision mcp install. Use the nightvision CLI only for a step the MCP tools do not cover, and say which step. Never call the NightVision REST API directly with curl or a script."
 
 if ! command -v nightvision >/dev/null 2>&1; then
   echo "NightVision CLI not found on PATH, so NightVision scans will fail. If the developer asks for a scan or ship-check, tell them to install the CLI first (https://docs.nightviz.ai/welcome/tutorials-and-guides/installing-the-cli/) and run 'nightvision login'."
   exit 0
+fi
+
+# The MCP server ships in the CLI as `nightvision mcp`. An older CLI answers an
+# unknown command with its general usage and exit 0, so look for the command's
+# own help text rather than the exit code.
+if ! nightvision mcp --help 2>&1 | grep -q "NightVision MCP server"; then
+  echo "This NightVision CLI has no MCP server (nightvision mcp), so the NightVision MCP tools are unavailable. Suggest the developer upgrade the CLI and run 'nightvision mcp install'."
 fi
 
 # The CLI prints its version on stderr.
