@@ -1,7 +1,7 @@
 ---
 name: fleet-status
 description: Read-only AppSec roll-up of every app in NightVision - which apps exist, when each was last scanned, and where the open Critical and High findings are. Use when a user asks "who is building what", wants scan posture across all apps, asks which apps have never been scanned or have stale scans, or needs an AppSec roll-up for a CISO. It starts no scans and changes nothing.
-allowed-tools: Bash, Read, mcp__nightvision__list-projects, mcp__nightvision__list-targets, mcp__nightvision__list-scans, mcp__nightvision__get-scan-status, mcp__nightvision__get-target-details, mcp__nightvision__export-report
+allowed-tools: Bash, Read, mcp__nightvision__list-projects, mcp__nightvision__list-targets, mcp__nightvision__list-scans, mcp__nightvision__get-scan-status, mcp__nightvision__get-target-details, mcp__nightvision__export-report, mcp__plugin_nightvision_nightvision__list-projects, mcp__plugin_nightvision_nightvision__list-targets, mcp__plugin_nightvision_nightvision__list-scans, mcp__plugin_nightvision_nightvision__get-scan-status, mcp__plugin_nightvision_nightvision__get-target-details, mcp__plugin_nightvision_nightvision__export-report
 ---
 
 # NightVision Fleet Status
