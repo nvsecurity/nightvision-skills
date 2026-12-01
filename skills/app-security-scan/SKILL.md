@@ -1,7 +1,7 @@
 ---
 name: app-security-scan
 description: DAST-first NightVision scan for an app you just built or changed. Use when a user, or a project or org agent-instructions rule, wants a local, private, staging, or internal web app/API security-scanned. Drives the NightVision MCP `run-app-security-scan` harness.
-allowed-tools: Bash, Read, Grep, mcp__nightvision__auth-status, mcp__nightvision__preflight-app, mcp__nightvision__run-app-security-scan, mcp__nightvision__wait-for-scan, mcp__nightvision__get-scan-status, mcp__nightvision__summarize-scan-findings, mcp__nightvision__export-sarif
+allowed-tools: Bash, Read, Grep, mcp__nightvision__auth-status, mcp__nightvision__preflight-app, mcp__nightvision__run-app-security-scan, mcp__nightvision__wait-for-scan, mcp__nightvision__get-scan-status, mcp__nightvision__summarize-scan-findings, mcp__nightvision__export-sarif, mcp__plugin_nightvision_nightvision__auth-status, mcp__plugin_nightvision_nightvision__preflight-app, mcp__plugin_nightvision_nightvision__run-app-security-scan, mcp__plugin_nightvision_nightvision__wait-for-scan, mcp__plugin_nightvision_nightvision__get-scan-status, mcp__plugin_nightvision_nightvision__summarize-scan-findings, mcp__plugin_nightvision_nightvision__export-sarif
 ---
 
 # NightVision App Security Scan
@@ -58,6 +58,8 @@ Two different things. NightVision account auth is the user's own NightVision tok
 - `auth` (named profile) or `auth_id` (credential UUID) for an existing NightVision app-auth credential.
 - `app_auth` with `type: "playwright_script"` for any username/password, OAuth, MFA, or expiring-session login. Do not turn an expiring cookie or bearer token into a header/cookie credential.
 - `app_auth` with `type: "headers"` or `"cookies"` only for stable, non-expiring credentials such as a service API key; set `credential_lifetime: "stable"`.
+
+Log in as a dedicated test user that has some data (a few of the app's main objects), not a real person's account and not an empty one: the crawler follows what the pages show and the API checks need real IDs, so an empty account leaves most of the app untested. Before scanning anything beyond a local or throwaway environment, follow "Set up for coverage" in the `scan-configuration` skill, which also covers protecting data the scan can change.
 
 ## Reporting
 

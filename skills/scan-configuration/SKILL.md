@@ -1,7 +1,7 @@
 ---
 name: scan-configuration
-description: Guide for agents to help users configure NightVision DAST scans. Use when creating targets, setting up authentication (Playwright, headers, cookies), recording HTTP traffic, managing projects, configuring scope exclusions, or preparing private network scans.
-allowed-tools: Bash
+description: Set up NightVision DAST scans through the NightVision MCP tools. Use before creating or changing any NightVision project, target, app login (Playwright script, header, cookie), crawler path, traffic recording or scope exclusion, when choosing a scan account and data for coverage, scanning production safely, or preparing a private network scan.
+allowed-tools: Bash, mcp__nightvision__auth-status, mcp__nightvision__doctor, mcp__nightvision__preflight-app, mcp__nightvision__list-projects, mcp__nightvision__get-project-details, mcp__nightvision__list-targets, mcp__nightvision__find-target, mcp__nightvision__get-target-details, mcp__nightvision__create-target, mcp__nightvision__list-auth-credentials, mcp__nightvision__get-auth-credential, mcp__nightvision__save-playwright-script, mcp__nightvision__update-playwright-script, mcp__nightvision__login-help, mcp__nightvision__create-header-credential, mcp__nightvision__create-cookie-credential, mcp__nightvision__assign-credential-to-targets, mcp__nightvision__add-additional-paths, mcp__nightvision__list-additional-paths, mcp__nightvision__record-traffic, mcp__nightvision__list-traffic, mcp__nightvision__download-traffic, mcp__nightvision__get-scan-paths, mcp__plugin_nightvision_nightvision__auth-status, mcp__plugin_nightvision_nightvision__doctor, mcp__plugin_nightvision_nightvision__preflight-app, mcp__plugin_nightvision_nightvision__list-projects, mcp__plugin_nightvision_nightvision__get-project-details, mcp__plugin_nightvision_nightvision__list-targets, mcp__plugin_nightvision_nightvision__find-target, mcp__plugin_nightvision_nightvision__get-target-details, mcp__plugin_nightvision_nightvision__create-target, mcp__plugin_nightvision_nightvision__list-auth-credentials, mcp__plugin_nightvision_nightvision__get-auth-credential, mcp__plugin_nightvision_nightvision__save-playwright-script, mcp__plugin_nightvision_nightvision__update-playwright-script, mcp__plugin_nightvision_nightvision__login-help, mcp__plugin_nightvision_nightvision__create-header-credential, mcp__plugin_nightvision_nightvision__create-cookie-credential, mcp__plugin_nightvision_nightvision__assign-credential-to-targets, mcp__plugin_nightvision_nightvision__add-additional-paths, mcp__plugin_nightvision_nightvision__list-additional-paths, mcp__plugin_nightvision_nightvision__record-traffic, mcp__plugin_nightvision_nightvision__list-traffic, mcp__plugin_nightvision_nightvision__download-traffic, mcp__plugin_nightvision_nightvision__get-scan-paths
 ---
 
 # NightVision Scan Configuration
@@ -12,14 +12,36 @@ Use this skill when helping users set up everything needed before running a Nigh
 
 When a user asks to configure a scan:
 
-1. **Check prerequisites** — verify the NightVision CLI is available (`nightvision --help`). Check if `NIGHTVISION_TOKEN` is set.
-2. **Determine what exists** — ask if they have a NightVision account, project, and token already. Use `nightvision project list` and `nightvision target list -p <project>` to see current state (output defaults to text; use `--format json` for structured parsing)
+1. **Check prerequisites** — call the MCP `auth-status` (or `doctor`) tool. If the NightVision MCP tools are not connected, say so and fall back to the CLI: verify it is available (`nightvision --help`) and logged in (`nightvision whoami`).
+2. **Determine what exists** — use the MCP `list-projects`, `list-targets` and `list-auth-credentials` tools (CLI: `nightvision project list`, `nightvision target list -p <project>`, with `--format json` for structured parsing)
 3. **Create the project** (if needed) — projects organize targets, scans, and auth resources
 4. **Create the target** — web app or API, with the correct URL and spec
-5. **Set up authentication** (if needed) — determine the method and guide the user through it
+5. **Set up authentication** (if needed) — determine the method and guide the user through it. Log in as a dedicated scan account with realistic data, not an empty one (see [Set up for coverage](#set-up-for-coverage))
 6. **Record traffic** (if needed) — for apps with complex workflows or dynamic identifiers
-7. **Configure scope** — set exclusions to avoid scanning health checks, admin endpoints, etc.
+7. **Configure scope** — set exclusions to avoid scanning health checks, admin endpoints, etc., and protect data the scan can change
 8. **Verify readiness** — confirm the target is reachable and the auth works (`--login-check`, below)
+
+For an app with users and data, read [Set up for coverage](#set-up-for-coverage) before the first scan: an authenticated scan of an empty account, or of a single-page app without its API, completes and reports SUCCEEDED while testing a fraction of the app.
+
+## Which tool to use
+
+Do NightVision work through the NightVision MCP tools when they are connected. They validate input, keep secrets out of the conversation and fence content that came from the scanned app. Use the CLI only for a step no MCP tool covers, and tell the user which step that was. Never call the NightVision REST API directly with `curl` or a script: it skips those protections and puts tokens in shell history and transcripts.
+
+| Task | MCP tool | CLI when no MCP tool covers it |
+|------|----------|-------------------------------|
+| Check login and setup | `auth-status`, `doctor`, `preflight-app` | `nightvision whoami` |
+| See projects and targets | `list-projects`, `get-project-details`, `list-targets`, `find-target`, `get-target-details` | |
+| Create a project | none | `nightvision project create` |
+| Create a target | `create-target` | |
+| Change a target's URL, spec or scope exclusions | none | `nightvision target update` |
+| App login by script | `save-playwright-script`, `update-playwright-script`, `login-help` | `nightvision auth playwright create` (records in the user's browser) |
+| App login by header or cookie | `create-header-credential`, `create-cookie-credential` | |
+| Attach a login to targets | `assign-credential-to-targets` | |
+| Check a login before scanning | none | `nightvision scan --login-check` |
+| Pages the crawler should visit | `add-additional-paths`, `list-additional-paths` | |
+| Traffic recordings | `record-traffic`, `list-traffic`, `download-traffic` | `nightvision traffic upload` |
+| Start and watch a scan | `run-app-security-scan` (an app you build), `start-scan`, `wait-for-scan`, `get-scan-status` | `nightvision scan` |
+| Check coverage after a scan | `get-scan-paths` | |
 
 **Related skills:** Use `ci-cd-integration` for pipeline setup, `source-intelligence` for spec extraction, `scan-triage` for interpreting results.
 
@@ -174,6 +196,56 @@ nightvision scan my-target -p my-project --auth my-auth --login-check \
 
 Exit codes with `--validation-url`: `0` verified, `1` infrastructure problem or incomplete, `2` failed, `3` inconclusive. `--validation-status` sets the allowed HTTP codes (default exactly 200) and `--validation-must-not-contain` catches a login page served with 200.
 
+### Writing a Playwright login script
+
+When the login script is written or edited by hand (or saved through the MCP `save-playwright-script` tool) rather than recorded:
+
+- Use only the Playwright sync API on `page` and locators. Do not depend on other imports such as `re` or `expect`: the script is run in a controlled runner, so a `NameError` for a module the script imported is a script problem, not a login failure.
+- End the script by waiting for an element that only a signed-in user sees (an account menu, the organization name), not just a URL change, so a login that lands on an error page fails the check instead of passing it.
+- Do not leave real passwords in a script kept in the repo; the stored credential keeps them as secrets.
+
+## Set up for coverage
+
+A scan that completes is not the same as a scan that tested the app. These are the setups that decide how much of an authenticated app NightVision actually reaches; check each one with the user before the first scan.
+
+### Scan as a dedicated account with realistic data
+
+- Create a dedicated scan user (and, in a multi-tenant app, its own organization or workspace). Never scan as a real person's account: the scan clicks through the UI and calls every API operation, and the account's data and settings may change.
+- Give that account representative data: at least one of each main object the app manages (projects, records, orders, whatever the app is about), so list pages have rows, detail pages exist, and IDs are real. An empty account gives the crawler nothing behind its list pages, and an API scan of it gets 404s and validation errors on every operation that takes an ID.
+- Give it the role whose access you want tested; an admin reaches more pages, a regular user tests what most users can do. Scan both when access control matters.
+
+### Give API operations real IDs
+
+An API scan fills path and query parameters from the spec. When a parameter has no `example`, the generated value (often the parameter's name, or `10`) fails validation, so the request never reaches the operation's logic and the operation is only tested for input handling.
+
+- Add `example` values that hold real IDs from the scan account to the spec's path parameters (for `{id}`, `{projectId}` and similar), then upload the spec with `nightvision target update --spec-file`. Keep the examples in a scan-specific copy of the spec if the published one must stay generic.
+- Or record traffic (below) while using the app as the scan account, so the scan replays requests with real identifiers.
+- After the scan, check the response codes in the scan's paths (MCP `get-scan-paths`): mostly 400 and 404 means the IDs did not resolve.
+
+### Single-page apps: scan the app and its API
+
+When the web app's pages are served from one host and its data comes from another (`app.example.com` calling `api.example.com`), a WEB target on the app host tests the pages and headers but not the API requests the pages make. Create both:
+
+- a WEB target for the app host, with the login script, and
+- an API target for the API host, with the spec (from Source Intelligence where supported) and a header or script credential for the same scan account.
+
+For a single-page app, the scan's path list shows requests to the server, mostly the page shell and its JavaScript and CSS files, not each route visited inside the browser. Judge web coverage by the pages and findings, and API coverage by the API target's paths.
+
+### Protect data the scan can change
+
+- **The crawler clicks buttons.** In dialogs and forms it may press Create, Save or Delete, which creates or removes real records. On any environment whose data matters, exclude destructive and membership controls with `--exclude-xpath` (for example `//button[normalize-space()='Delete']`, `//button[normalize-space()='Remove']`) and exclude pages that manage members, roles, billing and API keys with `--exclude-url`. Review the scan account's data after the first scan.
+- **The API scan calls every operation in the spec,** including `PUT`, `PATCH` and `DELETE`. With a dedicated scan account, the changes stay inside that account; exclude operations that act outside it (invitations, email sending, billing, webhooks to third parties) with `--exclude-url`.
+- Never point a scan at an account whose credentials, members or settings someone depends on.
+
+### Scanning production
+
+Prefer a staging copy with production-like data. When the scan must run against production (an annual scan for an audit, for example):
+
+- Run it with the dedicated scan account and the exclusions above.
+- Run the web and API scans one after the other, not at once: the API scan can change the scan account (its profile, organization, tokens) while the web scan relies on logging in as it.
+- Expect a burst of load: the active scan of an API sends hundreds of requests per second for a few minutes. Schedule a quiet hour and tell whoever watches production alerts, because malformed inputs commonly trigger 5xx alerts (each 500 from bad input is a robustness bug worth fixing, even when nothing is exploitable).
+- Afterwards, check the scan account for records the scan created and remove them.
+
 ## HTTP traffic recording
 
 Recording HTTP traffic (HAR files) improves scan coverage for apps with:
@@ -323,3 +395,6 @@ Before running a scan, verify:
 3. **Spec** (API targets) — uploaded and processing complete (CLI auto-retries if not ready)
 4. **Auth** (if needed) — recorded, associated with the project (`nightvision auth list -p my-project`), and passing `--login-check`
 5. **Reachability** — target is accessible from the machine running the scan (or Smart Proxy will handle it)
+6. **Scan account** (authenticated scans) — a dedicated account with representative data, not a real person's and not empty
+7. **Coverage setup** — API path parameters have real `example` IDs (or traffic is recorded); a single-page app has both a WEB and an API target
+8. **Data protection** — destructive buttons and member, billing and key pages excluded wherever the data matters
