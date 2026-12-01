@@ -10,3 +10,4 @@
 # file of the same name deeper in the tree is unaffected.
 /prompt.txt
 /session-*.txt.gz
+evals/results/

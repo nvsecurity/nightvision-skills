@@ -1,7 +1,7 @@
 ---
 name: scan-triage
 description: Guide for agents to help users interpret and act on NightVision DAST scan results. Use when reading SARIF/CSV findings, explaining vulnerabilities, locating vulnerable code, validating findings with curl, prioritizing by severity, suggesting remediations, or marking false positives.
-allowed-tools: Bash, Read, Grep
+allowed-tools: Bash, Read, Grep, mcp__nightvision__list-scans, mcp__nightvision__get-scan-status, mcp__nightvision__summarize-scan-findings, mcp__nightvision__list-issues, mcp__nightvision__get-issue-details, mcp__nightvision__get-issue-occurrences, mcp__nightvision__get-issue-kind-stats, mcp__nightvision__get-vulnerable-paths, mcp__nightvision__get-scan-paths, mcp__nightvision__export-sarif, mcp__nightvision__export-csv, mcp__plugin_nightvision_nightvision__list-scans, mcp__plugin_nightvision_nightvision__get-scan-status, mcp__plugin_nightvision_nightvision__summarize-scan-findings, mcp__plugin_nightvision_nightvision__list-issues, mcp__plugin_nightvision_nightvision__get-issue-details, mcp__plugin_nightvision_nightvision__get-issue-occurrences, mcp__plugin_nightvision_nightvision__get-issue-kind-stats, mcp__plugin_nightvision_nightvision__get-vulnerable-paths, mcp__plugin_nightvision_nightvision__get-scan-paths, mcp__plugin_nightvision_nightvision__export-sarif, mcp__plugin_nightvision_nightvision__export-csv
 ---
 
 # NightVision Scan Triage
@@ -22,6 +22,10 @@ When a user asks for help with scan results:
 8. **Help prioritize** — triage by severity and exploitability
 
 **Related skills:** Use `scan-configuration` for setting up scans, `ci-cd-integration` for pipeline setup, `source-intelligence` for spec extraction.
+
+## Which tool to use
+
+When the NightVision MCP tools are connected, read results through them: `summarize-scan-findings` for an overview, `list-issues`, `get-issue-details` and `get-issue-occurrences` for each finding with its evidence, `get-vulnerable-paths` and `get-scan-paths` for coverage, and `export-sarif` or `export-csv` for a file. Use the CLI exports below when the MCP tools are not connected. Never call the NightVision REST API directly with `curl` or a script.
 
 ## Exporting results
 

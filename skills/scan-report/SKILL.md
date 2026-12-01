@@ -1,7 +1,7 @@
 ---
 name: scan-report
 description: Generate a shareable NightVision security report as a PDF - an executive summary for AppSec and leadership plus a findings appendix for developers - for one scan, a scan compared with the previous one, or a whole project. Use when a user wants a PDF, a report, or something to send to a CISO, manager, auditor, or another team about NightVision scan results. Drives the NightVision MCP `export-report` tool.
-allowed-tools: Bash, Read, Grep, mcp__nightvision__auth-status, mcp__nightvision__list-scans, mcp__nightvision__list-projects, mcp__nightvision__get-scan-status, mcp__nightvision__export-report
+allowed-tools: Bash, Read, Grep, mcp__nightvision__auth-status, mcp__nightvision__list-scans, mcp__nightvision__list-projects, mcp__nightvision__get-scan-status, mcp__nightvision__export-report, mcp__plugin_nightvision_nightvision__auth-status, mcp__plugin_nightvision_nightvision__list-scans, mcp__plugin_nightvision_nightvision__list-projects, mcp__plugin_nightvision_nightvision__get-scan-status, mcp__plugin_nightvision_nightvision__export-report
 ---
 
 # NightVision Scan Report

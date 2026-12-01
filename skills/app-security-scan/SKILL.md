@@ -1,7 +1,7 @@
 ---
 name: app-security-scan
 description: DAST-first NightVision scan for an app you just built or changed. Use when a user, or a project or org agent-instructions rule, wants a local, private, staging, or internal web app/API security-scanned. Drives the NightVision MCP `run-app-security-scan` harness.
-allowed-tools: Bash, Read, Grep, mcp__nightvision__auth-status, mcp__nightvision__preflight-app, mcp__nightvision__run-app-security-scan, mcp__nightvision__wait-for-scan, mcp__nightvision__get-scan-status, mcp__nightvision__summarize-scan-findings, mcp__nightvision__export-sarif
+allowed-tools: Bash, Read, Grep, mcp__nightvision__auth-status, mcp__nightvision__preflight-app, mcp__nightvision__run-app-security-scan, mcp__nightvision__wait-for-scan, mcp__nightvision__get-scan-status, mcp__nightvision__summarize-scan-findings, mcp__nightvision__export-sarif, mcp__plugin_nightvision_nightvision__auth-status, mcp__plugin_nightvision_nightvision__preflight-app, mcp__plugin_nightvision_nightvision__run-app-security-scan, mcp__plugin_nightvision_nightvision__wait-for-scan, mcp__plugin_nightvision_nightvision__get-scan-status, mcp__plugin_nightvision_nightvision__summarize-scan-findings, mcp__plugin_nightvision_nightvision__export-sarif
 ---
 
 # NightVision App Security Scan

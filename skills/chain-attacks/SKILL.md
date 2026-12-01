@@ -1,7 +1,7 @@
 ---
 name: chain-attacks
 description: Find and reproduce multi-step business-logic vulnerabilities (vuln chains) in a web app or API, where each request is individually allowed but the ordered combination across steps or sessions breaks a business rule. Use after adding a multi-step flow (checkout, invite/accept, approval/publish, password reset, refund), when a user asks "can a sequence of allowed requests reach a forbidden state", to test business-logic or chained vulnerabilities, or as part of ship-check. Non-destructive and dev-only: it never takes a state-changing action and runs only against an app the developer owns.
-allowed-tools: Bash, Read, Grep, Glob, mcp__nightvision__list-targets, mcp__nightvision__get-target-details, mcp__nightvision__get-scan-paths, mcp__nightvision__get-vulnerable-paths, mcp__nightvision__list-issues, mcp__nightvision__list-additional-paths
+allowed-tools: Bash, Read, Grep, Glob, mcp__nightvision__list-targets, mcp__nightvision__get-target-details, mcp__nightvision__get-scan-paths, mcp__nightvision__get-vulnerable-paths, mcp__nightvision__list-issues, mcp__nightvision__list-additional-paths, mcp__plugin_nightvision_nightvision__list-targets, mcp__plugin_nightvision_nightvision__get-target-details, mcp__plugin_nightvision_nightvision__get-scan-paths, mcp__plugin_nightvision_nightvision__get-vulnerable-paths, mcp__plugin_nightvision_nightvision__list-issues, mcp__plugin_nightvision_nightvision__list-additional-paths
 ---
 
 # NightVision Chain Attacks
