@@ -47,7 +47,7 @@ Or from inside Claude Code:
 /plugin install nightvision@nvsecurity
 ```
 
-Or run `nightvision mcp install`, which installs this plugin for Claude Code in a coming CLI release.
+Or, with CLI 0.28.0 or later, run `nightvision mcp install --client claude-code`, which installs this plugin. Without `--client`, it also sets up the other agents it finds on this machine.
 
 > You may need to restart Claude Code for the plugin and the MCP server to load. Already ran `nightvision mcp install` on an earlier CLI? Remove that entry with `claude mcp remove nightvision --scope user`, or the tools appear twice.
 
@@ -63,7 +63,7 @@ cp -R nightvision-skills/skills/* ~/.agents/skills/
 
 Use a project-level `.agents/skills/` instead to scope the skills to one repository.
 
-Then add the NightVision MCP server for the same agent: `nightvision mcp install --client codex` (or `--client cursor`). Installed as a Codex plugin (`codex plugin marketplace add nvsecurity/claude-marketplace`, then `codex plugin add nightvision@nvsecurity`), the server comes with it.
+Then add the NightVision MCP server for the same agent: `nightvision mcp install --client codex` (or `--client cursor`). For Codex, remove the older `nightvision@nightvision` plugin first (`codex plugin remove nightvision@nightvision`), or the install stops. Installed as a Codex plugin (`codex plugin marketplace add nvsecurity/claude-marketplace`, then `codex plugin add nightvision@nvsecurity`), the server comes with it.
 
 Tool-specific shortcuts:
 
