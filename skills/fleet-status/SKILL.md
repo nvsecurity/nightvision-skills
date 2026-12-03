@@ -115,7 +115,7 @@ Sort and count from the TSV rather than by eye, then format the table in step 5 
 
 ## With the NightVision MCP
 
-If your agent has the NightVision MCP server wired up, the same data comes from read tools without shelling out. Nothing in the workflow requires them.
+If your agent has the NightVision MCP server wired up (the nightvision plugin registers it), the same data comes from read tools without shelling out. Nothing in the workflow requires them.
 
 - `list-projects`, then `list-targets` per project, then `list-scans` per target. Each scan carries the same `issues_statistics`, `status_value`, `created_at`, `last_updated_at` and `issues_count` as the CLI output.
 - `get-scan-status` confirms whether a scan that looks in-progress has reached a terminal status. `get-target-details` returns one target's metadata.

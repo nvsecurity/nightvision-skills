@@ -13,7 +13,7 @@ Turn NightVision scan results into a PDF someone can forward. The report has two
 
 The MCP `export-report` tool builds every number, table, and layout from NightVision data. Your job is to pick the scope, write the short summary and the fix notes from the data it gives you, and hand back the file.
 
-Requirements: a NightVision MCP server that provides `export-report`. If the call returns an unknown-tool error, update the NightVision MCP server. PDF output uses the Chrome, Chromium, Edge, or Brave already on the machine; without one the tool writes HTML instead and says so.
+Requirements: a NightVision MCP server that provides `export-report`. If the call returns an unknown-tool error, update the NightVision CLI (the MCP server is its `nightvision mcp` command); if the NightVision tools are not connected at all, check the CLI is installed and logged in (`nightvision login`) and restart the session. PDF output uses the Chrome, Chromium, Edge, or Brave already on the machine; without one the tool writes HTML instead and says so.
 
 ## Pick the scope
 
