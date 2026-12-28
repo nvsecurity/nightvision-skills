@@ -54,4 +54,4 @@ This is the one place a scan is started with `start-scan` instead of the `run-ap
 
 ## Related skills
 
-`app-security-scan` runs the full scan. `scan-triage` explains findings and how to validate them with `curl`. `ship-check` uses this skill for every fix made before an app is called done.
+`app-security-scan` runs the full scan. `scan-triage` explains findings and how to validate them with `curl`. `fix-weak-cryptography` does the equivalent for weak cryptography findings, which Source Intelligence re-extracts instead of a scan retesting. `ship-check` uses this skill for every fix made before an app is called done.

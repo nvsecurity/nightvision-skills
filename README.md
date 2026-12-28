@@ -79,6 +79,7 @@ Tool-specific shortcuts:
 | **`scan-report`** | Generate a shareable PDF security report: an executive summary for AppSec and leadership plus a findings appendix for developers, for one scan, a scan compared with the previous one, or a whole project |
 | **`scan-triage`** | Interpret scan results — read SARIF/CSV findings, understand vulnerabilities, locate the vulnerable code, validate with curl, prioritize by severity, suggest fixes, and mark false positives |
 | **`source-intelligence`** | Extract OpenAPI specs from source code, check framework support, report weak cryptography and hardcoded credentials, troubleshoot extraction, compare specs across versions, and leverage Code Traceback |
+| **`fix-weak-cryptography`** | Fix the weak and quantum-vulnerable cryptography NightVision found in a target's code: list the findings with their readiness status and remediation, change the code, rerun Source Intelligence on the same scope, and confirm the findings resolved |
 | **`ci-cd-integration`** | Wire NightVision into your pipeline — GitHub Actions, GitLab CI, Azure DevOps, Jenkins, BitBucket, and JFrog with SARIF/CSV export and breaking-change detection |
 | **`secure-build`** | Secure-by-default rules the agent follows while writing a web app or API: access control on every object, parameterized queries, secrets out of code and frontend bundles, sessions, CORS and headers, rate limits, uploads, SSRF, AI features, dependencies, and Supabase/Firebase rules |
 | **`authz-review`** | Review object-level and function-level access control (BOLA/IDOR, admin actions, mass assignment) route by route with source `file:line`, and write a two-user test the developer runs against their own local or dev app |
@@ -131,6 +132,7 @@ In Claude Code, invoke skills directly with slash commands:
 /authz-review
 /chain-attacks
 /verify-fix
+/fix-weak-cryptography
 /ship-check
 /fleet-status
 /multi-agent-relay
@@ -230,6 +232,8 @@ nightvision-skills/
 │   │   ├── SKILL.md
 │   │   └── references/
 │   ├── verify-fix/
+│   │   └── SKILL.md
+│   ├── fix-weak-cryptography/
 │   │   └── SKILL.md
 │   ├── ship-check/
 │   │   └── SKILL.md
